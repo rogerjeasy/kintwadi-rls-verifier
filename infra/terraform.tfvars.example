@@ -1,0 +1,26 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored (never commit it).
+
+# REQUIRED: where budget alerts are emailed (put YOUR email in the real terraform.tfvars).
+alert_email = "you@example.com"
+
+# Optional overrides (defaults are already the cheapest viable):
+region                = "us-east-1"
+min_acu               = 0    # auto-pause to ~$0 when idle
+max_acu               = 1    # cost ceiling
+backup_retention_days = 1
+budget_limit_usd      = "80"
+
+# Lock DB access to your IP for local-only dev (find it at https://checkip.amazonaws.com):
+#   db_access_cidr = "203.0.113.4/32"
+# Default "0.0.0.0/0" lets Vercel connect (still protected by SSL + password).
+db_access_cidr = "0.0.0.0/0"
+
+# REQUIRED: copy these three values from the Vercel PRODUCTION build log (the lines starting with
+# "[deploy]"), or AI features may stop working. Use [] for the roles only if production has no
+# AWS_ROLE_ARN.
+bedrock_model_id       = "REPLACE_ME"
+bedrock_embed_model_id = "amazon.titan-embed-text-v2:0"
+app_role_names         = ["REPLACE_ME"]
+
+# Only if production sends email with SES using this IAM user's keys:
+#   ses_identity = "example.com"
